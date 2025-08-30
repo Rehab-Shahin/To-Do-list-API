@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="CSS/script.css">
+    <title>Tasks In Progress</title>
+</head>
+<body>
+     <div class="d-flex">
+            <aside>
+               <div class="container par pt-5">
+                  <img src="images/Frame 3.png" class="mx-5 mb-5" alt="">
+                <a href="new_task.html" class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663748.png" alt="">
+                        <p class="pt-3">New Tasks</p>
+                    </div>
+                    <div class="bg-success rounded rounded-pill px-3 mt-1"><span  class="numOfnewTasks">12</span></div>
+                </a>
+                <a href="in_progress.html" class="bgsuccess px-3 fw-bold d-flex align-items-center justify-content-between w-100 rounded-pill ">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663750.png" alt="">
+                        <p class="pt-3">In Progress</p>
+                    </div>
+                    <div class="bg-success rounded rounded-pill px-3 mt-1 text-white"><span class="numOfinprogressTasks">12</span></div>
+                </a>
+                <a href="completed.html" class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663750 (1).png" alt="">
+                        <p class="pt-3">Completed</p>
+                    </div>
+                    <div class="bg-success rounded rounded-pill px-3 mt-1"><span class="numOfCompletedTasks">12</span></div>
+                </a>
+                <a href="outdated.html" class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663749.png" alt="">
+                        <p class="pt-3">Out Dated</p>
+                    </div>
+                    <div class="bg-success rounded rounded-pill px-3 mt-1"><span class="numOfOutdatedTasks">12</span></div>
+                </a>            
+                   <hr class="mtob">
+                   <a href="profile.html" class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill border-0">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663749 (1).png" alt="">
+                        <p class="pt-3">Profile</p>
+                    </div>
+                </a>
+                <a class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663749 (2).png" alt="">
+                        <p class="pt-3">Settings</p>
+                    </div>
+                </a>
+                <a class="px-3 d-flex align-items-center justify-content-between w-100 rounded-pill">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663749 (3).png" alt="">
+                        <p class="pt-3">Help Center</p>
+                    </div>
+                </a>
+                <a class="px-3 d-flex align-items-center justify-content-between mb-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="images/Frame 2085663750 (2).png" alt="">
+                        <p class="pt-3 text-danger">Log Out</p>
+                    </div>
+                </a>
+               </div>
+            </aside>
+            <div class="body">
+               <div class="d-flex">
+                    <div class="header">
+                    <div class="d-flex mt-4 ">
+                        <h1 class="headofpage">Good Morning, Rehab</h1>
+                        <div> <img src="/images/welcome.png" class="p-2" alt=""></div>
+                    </div>
+                    <p class="text-secondary fs-5 datecreation">It’s Sunday 01 January 2024</p>
+                </div>
+                <div class="modal-overlay" id="modalOverlay">
+                    <div class="form-container p-2">
+                        <label for="taskName" class="fs-5">Task Name</label><br>
+                        <input type="text" class="rounded rounded-pill w-100 p-2 mt-3 taskName"  style="height: 40px;" placeholder="task name"><br><br>
+            
+                        <label for="taskDescription" class="fs-5">Note</label><br>
+                        <input type="text" class="rounded rounded-pill w-100 p-2 mt-3 taskDescription"  style="height: 40px;" placeholder="task name"><br><br>
+            
+                        <label for="startDate">Start Date</label>
+                        <input type="date" class="startDate"><br><br>
+            
+                        <label for="endDate">End Date</label>
+                        <input type="date" class="endDate" ><br><br>
+                        <button class="button rounded" onclick="hideForm()">Cancel</button>
+                        <button class="button bg-success rounded text-white" onclick="addTask()">Create</button>
+                        
+                    </div>
+                </div>
+                <button onclick="showForm()"  class="text-success new mt-5 pt-1 rounded">+ New Task</button> 
+                <div class="custom-dropdown">
+                    <div class="selected"><img src="/images/filter (3) 1.png" alt=""> Filter</div>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item item1" data-value="new_task">New Task</div>
+                        <div class="dropdown-item item2" data-value="in_progress">In Progress</div>
+                        <div class="dropdown-item item3" data-value="completed">Completed</div>
+                        <div class="dropdown-item item4" data-value="outdated">Out Dated</div>
+                    </div>
+                </div>             
+                <div><img src="/images/Frame 1410113833.png" class="notify"></div>
+            </div>
+            <div id="status">
+                <div class="form-container p-3">
+                    <div class="d-flex justify-content-between mb-2 mt-2">
+                        <h2 class="fs-5">Change Task Status</h2>
+                        <button class="bg-transparent border-0"><img src="/images/circle-xmark 1.png" alt=""></button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <div class="status-item d-flex gap-3 item1 align-items-center justify-content-center pt-3">
+                                <div>
+                                    <img src="/images/Frame 2085663748.png" >
+                                </div>
+                                <div>
+                                    <p class="mt-2">New Task</p>
+                                    <p><span>12</span>Task</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="status-item d-flex gap-3 item2 align-items-center justify-content-center pt-3">
+                                <div>
+                                    <img src="/images/Frame 2085663748.png" >
+                                </div>
+                                <div>
+                                    <p class="mt-2">In Progress</p>
+                                    <p><span>12</span>Task</p>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-6">
+                            <div class="status-item d-flex gap-3 item3 align-items-center justify-content-center pt-3">
+                                <div>
+                                    <img src="/images/Frame 2085663748.png" >
+                                </div>
+                                <div>
+                                    <p class="mt-2">Completed</p>
+                                    <p><span>12</span>Task</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="status-item d-flex gap-3 item4 align-items-center justify-content-center pt-3">
+                                <div>
+                                    <img src="/images/Frame 2085663748.png" >
+                                </div>
+                                <div>
+                                    <p class="mt-2 statusname">Out Dated</p>
+                                    <p><span>12</span>Task</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               </div>
+               <div id="task-container-progress" class="row g-2"></div>
+               </div>
+            </div>
+         </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    <script src="/JS/in_progress.js"></script>
+</body>
+</html>
